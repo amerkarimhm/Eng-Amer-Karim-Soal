@@ -153,9 +153,9 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 34px;colo
         <button class="btn ghost" id="copyBtn" type="button">انسخ الأسئلة</button>
       </div>
       <div class="kpis">
-        <div class="kpi"><div class="n" id="kJomla">0</div><div class="l">جملة صالحة</div></div>
-        <div class="kpi"><div class="n" id="kKalma">0</div><div class="l">كلمة</div></div>
-        <div class="kpi"><div class="n" id="kSoal">0</div><div class="l">سؤال متولّد</div></div>
+        <div class="kpi"><div class="n" id="kJomla">0</div><div class="l" id="lJomla">جملة صالحة</div></div>
+        <div class="kpi"><div class="n" id="kKalma">0</div><div class="l" id="lKalma">كلمة</div></div>
+        <div class="kpi"><div class="n" id="kSoal">0</div><div class="l" id="lSoal">سؤال متولّد</div></div>
         <div class="kpi"><div class="n" id="kSarf">0</div><div class="l">مللي ثانية للتوليد</div></div>
       </div>
     </div>
@@ -299,12 +299,27 @@ function buildQuestions(text,limit){
 
 /* ---------- state ---------- */
 var st={questions:[],idx:0,ok:0,no:0,answered:false};
+function pl(n,f){
+  if(n===0)return f.zero;
+  if(n===1)return f.one;
+  if(n===2)return f.two;
+  if(n<=10)return f.few;
+  return f.many;
+}
+var F={
+  jomla:{zero:"جملة صالحة",one:"جملة واحدة صالحة",two:"جملتين صالحتين",few:"جمل صالحة",many:"جملةً صالحة"},
+  kalma:{zero:"كلمة",one:"كلمة واحدة",two:"كلمتين",few:"كلمات",many:"كلمةً"},
+  soal:{zero:"سؤال متولّد",one:"سؤال واحد متولّد",two:"سؤالين متولّدين",few:"أسئلة متولّدة",many:"سؤالًا متولّدًا"}
+};
 function renderStats(text,ms){
   var A=analyze(text);
   $("#kJomla").textContent=String(A.usable);
   $("#kKalma").textContent=String(A.words);
   $("#kSoal").textContent=String(st.questions.length);
   $("#kSarf").textContent=String(ms);
+  $("#lJomla").textContent=pl(A.usable,F.jomla);
+  $("#lKalma").textContent=pl(A.words,F.kalma);
+  $("#lSoal").textContent=pl(st.questions.length,F.soal);
 }
 function renderQuestion(){
   var q=st.questions[st.idx];
